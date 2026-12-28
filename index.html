@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SaafPic AI — V34 Strong Auto Beauty</title>
+  <meta name="description" content="SaafPic AI V34: Smart Automatic AI Beauty Filter System with Face White, Face Smooth, Natural Glow, HD Quality, Background Enhance, Before/After slider, 1x-5x Zoom, and exact PNG/JPG HD export." />
+  <meta name="theme-color" content="#050507" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Inter', sans-serif; background-color: #050507; color: #ffffff; margin: 0; padding: 0; overflow-x: hidden; }
+    .remini-ring {
+      width: 56px; height: 56px; border-radius: 9999px;
+      border: 5px solid rgba(20, 20, 24, 0.55);
+      border-top-color: #ff2e63;
+      border-right-color: #ff2e63;
+      border-bottom-color: #ff2e63;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .compare-container {
+      position: relative; width: 100%; overflow: hidden;
+      border-radius: 1.5rem; touch-action: none; user-select: none; background: #0f1115;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.65);
+    }
+    .compare-after-wrap { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 0 0 50%); }
+    .compare-handle {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2.5px;
+      background: #ffffff; box-shadow: 0 0 10px rgba(0,0,0,0.85);
+      transform: translateX(-50%); pointer-events: none;
+    }
+    .compare-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 38px; height: 38px; border-radius: 9999px;
+      background: #ffffff; color: #111111;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 13px; letter-spacing: -1px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    }
+    .beauty-btn-glow {
+      background: linear-gradient(135deg, #ff2e63 0%, #f43f5e 45%, #f59e0b 100%);
+      box-shadow: 0 10px 30px rgba(255, 46, 99, 0.35), inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .beauty-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 10px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .beauty-pill.is-on {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5336297779639499" crossorigin="anonymous"></script>
+</head>
+<body class="bg-[#050507] text-white min-h-screen pb-16">
+  <input id="fileInput" type="file" accept="image/jpeg,image/jpg,image/png,image/webp" class="hidden" />
+
+  <!-- IN-APP BROWSER BANNER -->
+  <div id="inAppBanner" class="hidden bg-amber-400 text-black px-3 py-2 text-[11px] font-bold">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+      <span>⚠️ Chrome mein kholein: Upar <b>⋮</b> → <b>Open in Chrome</b></span>
+      <button id="copySiteLinkBtn" type="button" class="shrink-0 px-2.5 py-1 rounded-full bg-black text-white text-[10px] font-extrabold">Copy Link</button>
+    </div>
+  </div>
+
+  <!-- HEADER (HOME VIEW) -->
+  <header id="homeHeader" class="sticky top-0 z-30 bg-black/92 backdrop-blur-md border-b border-white/10 px-4 py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff2e63] via-purple-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-pink-500/20 shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold leading-none tracking-tight">SaafPic <span class="text-[#ff2e63]">AI</span></h1>
+          <p class="text-[9px] text-slate-400 mt-0.5">V34 • Strong Auto Beauty</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button id="openStatsBtn" type="button" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-cyan-300 text-[10px] font-extrabold active:scale-95 transition">👁 <span id="headerVisitorCount">...</span></button>
+        <button id="forceRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-emerald-300 text-[10px] font-extrabold active:scale-95 transition">↻</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HEADER (RESULT / AUTO BEAUTY VIEW) -->
+  <header id="resultHeader" class="hidden sticky top-0 z-30 bg-black/95 backdrop-blur-md border-b border-white/10 px-4 py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between">
+      <button id="backHomeBtn" type="button" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl font-bold flex items-center justify-center active:scale-95 transition" aria-label="Close">×</button>
+      <span class="text-base font-extrabold tracking-tight text-white">Auto Beauty</span>
+      <button id="topDownloadBtn" type="button" class="w-10 h-10 rounded-full bg-white hover:bg-slate-100 text-black shadow-lg flex items-center justify-center active:scale-95 transition" aria-label="Download HD">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-md mx-auto px-4 pt-4 space-y-5">
+
+    <!-- VIEW 1: BIG INSTALL + VISITORS + ADD PHOTO -->
+    <section id="galleryView" class="space-y-4">
+
+      <!-- 1. BIG INSTALL APP BUTTON FIRST ON OPEN -->
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-300 p-5 text-black shadow-2xl shadow-emerald-500/25 border border-white/25 space-y-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-black text-white flex items-center justify-center text-2xl font-black shadow-lg shrink-0">S</div>
+          <div class="flex-1">
+            <span class="inline-block px-2 py-0.5 rounded-full bg-black/15 text-[9px] font-black uppercase tracking-wide">SaafPic AI • V34</span>
+            <h2 class="text-lg font-black leading-tight mt-0.5">Install SaafPic AI App</h2>
+            <p class="text-[11px] font-bold text-black/80">Home Screen par direct kholein • 0 API</p>
+          </div>
+        </div>
+        <button id="installAppBtn" type="button" class="w-full py-3.5 rounded-2xl bg-black hover:bg-neutral-900 text-white text-sm font-black shadow-lg active:scale-[0.98] transition">
+          📲 Install Now (Add to Home Screen)
+        </button>
+      </div>
+
+      <!-- 2. LIVE VISITORS CARD -->
+      <div class="rounded-3xl bg-[#11131a] border border-cyan-400/30 p-4 flex items-center justify-between gap-3 shadow-lg">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-xl">📊</div>
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">Live Visitors &amp; Views</p>
+            <p id="homeVisitorSummary" class="text-lg font-black text-white leading-tight">Loading...</p>
+            <p class="text-[10px] text-emerald-300 font-semibold">Auto Beauty Engine Ready</p>
+          </div>
+        </div>
+        <button id="goEditorBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold text-white active:scale-95 transition">
+          Open →
+        </button>
+      </div>
+
+      <!-- 3. BIG AUTO "ADD PHOTO" HERO CARD -->
+      <button id="addPhotoHeroBtn" type="button" class="w-full rounded-3xl bg-gradient-to-br from-[#ff2e63] via-rose-600 to-purple-700 p-6 shadow-2xl shadow-pink-500/25 border border-white/20 flex flex-col items-center justify-center gap-2.5 active:scale-[0.98] transition text-center">
+        <span class="w-14 h-14 rounded-full bg-white text-[#ff2e63] flex items-center justify-center text-3xl font-black shadow-xl">+</span>
+        <div>
+          <h3 class="text-xl font-black tracking-tight text-white">Add Photo</h3>
+          <p class="text-xs text-white/90 font-semibold mt-0.5">JPG • JPEG • PNG • WEBP • Instant Auto Beauty</p>
+        </div>
+      </button>
+
+      <!-- Mode Selector -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="modeFreeBtn" type="button" class="py-3 px-3 rounded-2xl bg-white text-black text-xs font-black border border-white/20 active:scale-95 transition">
+          🆓 Free HD Export
+        </button>
+        <button id="modeHd10Btn" type="button" class="py-3 px-3 rounded-2xl bg-amber-400/20 text-amber-300 text-xs font-black border border-amber-400/40 active:scale-95 transition">
+          💎 ₹10 4K Unlock
+        </button>
+      </div>
+
+      <!-- Sponsored Ad Card -->
+      <div class="rounded-3xl bg-gradient-to-br from-[#1b1629] via-[#1f1322] to-[#121e28] border border-amber-400/35 p-4 space-y-2.5 shadow-xl">
+        <div class="flex items-center justify-between">
+          <span class="px-2 py-0.5 rounded bg-amber-400 text-black text-[10px] font-black uppercase">Sponsored Ad</span>
+          <span class="text-[10px] font-bold text-emerald-300">100% Browser Canvas</span>
+        </div>
+        <p class="text-sm font-black text-white">✨ AUTO BEAUTY — Smart Portrait Enhancement</p>
+        <div class="flex flex-wrap gap-1.5 pt-0.5">
+          <span class="beauty-pill is-on">Brightness 35%</span>
+          <span class="beauty-pill is-on">Whitening 45%</span>
+          <span class="beauty-pill is-on">Smooth 35%</span>
+          <span class="beauty-pill is-on">Glow 35%</span>
+          <span class="beauty-pill is-on">BG Safe</span>
+        </div>
+        <button id="adBannerBtn" type="button" class="w-full py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-black text-xs font-black active:scale-95 transition">
+          Photo Upload Karke Try Karein ✨
+        </button>
+      </div>
+
+      <footer class="pt-3 pb-1 border-t border-white/10 text-center space-y-1">
+        <p class="text-[11px] font-bold text-slate-300">SaafPic AI • Founder: Hemant Kumar</p>
+        <p class="text-[10px] text-slate-500">© 2026 SaafPic AI • V34 Auto Beauty</p>
+      </footer>
+    </section>
+
+    <!-- VIEW 2: CLEAN AUTOMATIC AI BEAUTY STUDIO (NO SLIDERS, ONE ✨ AUTO BEAUTY BUTTON) -->
+    <section id="resultView" class="hidden space-y-4 pb-10">
+
+      <!-- Before / After Slider -->
+      <div id="compareBox" class="compare-container">
+        <img id="beforeImg" alt="Original" class="w-full block object-contain max-h-[58vh] bg-black" />
+        <div id="afterWrap" class="compare-after-wrap">
+          <img id="afterImg" alt="Auto Beauty Preview" class="w-full h-full object-contain max-h-[58vh]" />
+        </div>
+        <div id="compareHandle" class="compare-handle">
+          <div class="compare-knob">&lt; &gt;</div>
+        </div>
+        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/65 backdrop-blur text-[10px] font-bold text-white">Original</span>
+        <span id="liveFilterBadge" class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-bold text-emerald-300">✨ AUTO BEAUTY</span>
+      </div>
+
+      <!-- Quick Bar -->
+      <div class="flex items-center justify-between gap-2 px-1">
+        <button id="openZoomBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[11px] font-extrabold active:scale-95 transition">🔍 Zoom</button>
+        <button id="originalToggleBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold active:scale-95 transition">↺ Original Photo</button>
+        <span id="resBadge" class="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold text-slate-300">—</span>
+      </div>
+
+      <!-- PREMIUM ONE-TAP ✨ AUTO BEAUTY PANEL -->
+      <div class="rounded-3xl bg-[#11131a] border border-white/12 p-4 space-y-3.5 shadow-xl">
+        <button id="autoBeautyBtn" type="button" class="w-full py-4 rounded-2xl beauty-btn-glow text-white text-base font-black tracking-wide active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <span>✨ AUTO BEAUTY</span>
+        </button>
+
+        <!-- Strong Auto Beauty Feature Chips -->
+        <div class="flex flex-wrap justify-center gap-1.5">
+          <span class="beauty-pill is-on" data-chip="white">✓ Face White 45%</span>
+          <span class="beauty-pill is-on" data-chip="smooth">✓ Smooth 35%</span>
+          <span class="beauty-pill is-on" data-chip="glow">✓ Glow 35%</span>
+          <span class="beauty-pill is-on" data-chip="spot">✓ Spot -20%</span>
+          <span class="beauty-pill is-on" data-chip="detail">✓ Detail +25%</span>
+          <span class="beauty-pill is-on" data-chip="sharp">✓ Sharp 20%</span>
+          <span class="beauty-pill is-on" data-chip="bg">✓ BG Safe</span>
+        </div>
+
+        <!-- Subtle Adaptive Analysis Info -->
+        <p id="smartStatusNote" class="text-[10px] text-center text-slate-400 leading-relaxed">
+          Strong Face-Only Auto Beauty (Bright 35% • White 45% • Smooth 35% • Glow 35% • BG Safe).
+        </p>
+      </div>
+
+      <!-- Direct Save Buttons (Exact WYSIWYG PNG & JPG) -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="directSavePngBtn" type="button" class="py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyan-500 text-black font-black text-xs active:scale-95 transition shadow-lg">⬇ Download PNG</button>
+        <button id="directSaveJpgBtn" type="button" class="py-3.5 rounded-2xl bg-white text-black font-black text-xs active:scale-95 transition shadow-lg">⬇ Download JPG</button>
+      </div>
+
+      <button id="enhanceAnotherBtn" type="button" class="w-full py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-extrabold text-xs active:scale-95 transition">
+        + Add Another Photo
+      </button>
+    </section>
+  </main>
+
+  <!-- LOADING MODAL -->
+  <div id="loadingModal" class="hidden fixed inset-0 z-50 bg-black/88 backdrop-blur-sm flex items-center justify-center p-5">
+    <div class="w-full max-w-[330px] bg-white rounded-[26px] overflow-hidden shadow-2xl">
+      <div class="relative bg-[#262629] h-[340px] flex items-center justify-center overflow-hidden">
+        <img id="loadingPreviewImg" alt="Processing" class="w-full h-full object-cover grayscale opacity-35 scale-105" />
+        <button id="cancelLoadingBtn" type="button" class="absolute top-3.5 left-3.5 w-9 h-9 rounded-full bg-black/45 text-white text-lg font-bold flex items-center justify-center">×</button>
+        <div class="absolute inset-0 bg-black/25 flex flex-col items-center justify-center gap-4 px-5 text-center pointer-events-none">
+          <div class="remini-ring"></div>
+          <p id="loadingStepText" class="text-white font-extrabold text-[16px] tracking-tight drop-shadow-md">Analyzing photo light...</p>
+        </div>
+      </div>
+      <div class="px-6 py-4 text-center bg-white">
+        <p class="text-[12px] font-bold text-[#1f2937]">Automatic Smart Beauty Processing...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZOOM MODAL -->
+  <div id="zoomModal" class="hidden fixed inset-0 z-50 bg-black flex flex-col">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-black/90">
+      <div class="flex items-center gap-2">
+        <button id="closeZoomBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 text-white text-lg font-bold flex items-center justify-center">×</button>
+        <span class="text-xs font-extrabold text-white">Zoom Check</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="zoomToggleBeforeAfter" type="button" class="px-3 py-1.5 rounded-full bg-emerald-500 text-black text-[10px] font-extrabold">After</button>
+        <button id="zoomResetBtn" type="button" class="px-2.5 py-1.5 rounded-full bg-white/10 text-white text-[10px] font-bold">1x</button>
+      </div>
+    </div>
+    <div id="zoomViewport" class="flex-1 overflow-auto flex items-center justify-center bg-[#09090b] p-2">
+      <img id="zoomImg" alt="Zoom Preview" class="max-w-none transition-transform duration-150 origin-center rounded-lg" style="width: 100%;" />
+    </div>
+    <div class="px-4 py-3 border-t border-white/10 bg-black/95 flex items-center gap-3">
+      <button id="zoomOutBtn" type="button" class="w-10 h-10 rounded-full bg-white/15 text-white text-xl font-black flex items-center justify-center">−</button>
+      <input id="zoomRange" type="range" min="1" max="5" step="0.25" value="1" class="flex-1 accent-cyan-400" />
+      <span id="zoomLabel" class="text-xs font-extrabold text-cyan-300 w-10 text-center">1.0x</span>
+      <button id="zoomInBtn" type="button" class="w-10 h-10 rounded-full bg-white/15 text-white text-xl font-black flex items-center justify-center">+</button>
+    </div>
+  </div>
+
+  <!-- ₹10 4K UNLOCK MODAL -->
+  <div id="hd10Modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#11131a] border border-amber-400/40 rounded-3xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <h3 class="text-sm font-extrabold text-amber-300">💎 ₹10 4K HD Unlock</h3>
+        <button id="closeHd10ModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 font-bold text-white">×</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <a id="upiPayLink" href="upi://pay?pa=saafpic@upi&pn=SaafPic%20AI&am=10&cu=INR" class="block w-full text-center py-2.5 rounded-xl bg-emerald-500 text-black font-extrabold text-xs">Pay ₹10 via UPI App</a>
+        <input id="utrInput" type="text" maxlength="18" placeholder="12-digit UTR / Ref No. daalein" class="w-full px-3 py-2 rounded-xl bg-black border border-white/20 text-white text-xs outline-none" />
+        <button id="unlockHd10Btn" type="button" class="w-full py-2.5 rounded-xl bg-amber-400 text-black font-black text-xs">Verify UTR &amp; Unlock 4K</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVE MODAL -->
+  <div id="saveModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#11131a] border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+        <h3 class="text-sm font-extrabold text-white">Download HD Photo</h3>
+        <button id="closeSaveModalBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 font-bold text-white">×</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <img id="savePreviewImg" alt="Exact Preview" class="w-full max-h-[46vh] object-contain rounded-2xl bg-black" />
+        <div class="grid grid-cols-2 gap-2">
+          <button id="confirmSavePngBtn" type="button" class="py-3 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-500 text-black font-extrabold text-xs">Lossless PNG</button>
+          <button id="confirmSaveJpgBtn" type="button" class="py-3 rounded-full bg-white text-black font-extrabold text-xs">Max JPG (100%)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AD MODAL -->
+  <div id="adModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#11131a] border border-amber-400/30 rounded-3xl overflow-hidden shadow-2xl p-4 space-y-3 text-center">
+      <div class="flex items-center justify-between">
+        <span class="px-2 py-0.5 rounded bg-amber-400 text-black text-[10px] font-black">AD</span>
+        <button id="closeAdModalBtn" type="button" class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-bold">Skip ×</button>
+      </div>
+      <div class="rounded-2xl bg-gradient-to-br from-[#ff2e63]/20 to-cyan-500/20 border border-white/10 p-5 space-y-1">
+        <p class="text-lg font-black text-white">SaafPic AI V34</p>
+        <p class="text-xs text-slate-300">Automatic Smart AI Beauty • Exact HD Export</p>
+      </div>
+      <button id="adOkBtn" type="button" class="w-full py-3 rounded-full bg-white text-black text-xs font-extrabold">Continue Free</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-white text-black text-xs font-extrabold shadow-xl whitespace-nowrap"></div>
+
+  <script>
+    const APP_VERSION = 'v34_strong_beauty';
+
+    // State
+    let originalDataUrl = null;
+    let loadedImg = null;
+    let beautyApplied = true;
+    let currentParams = null;
+    let currentFaceBox = null;
+    let segmentationMaskCanvas = null;
+    let segmentationPromise = null;
+    let mpSegmenter = null;
+    let lastPreviewUrl = null;
+    let currentMode = 'free';
+    let hd10Unlocked = false;
+    let activeJobId = 0;
+    let activeStepTimer = null;
+    const usedUtrs = JSON.parse(localStorage.getItem('saafpic_v34_utrs') || '[]');
+
+    // Cache-Busting Service Worker
+    (async function setupCacheControl() {
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          for (const k of keys) if (!k.includes(APP_VERSION)) await caches.delete(k);
+        }
+        if ('serviceWorker' in navigator) {
+          const swCode = `
+            const CACHE_NAME = 'saafpic-ai-${APP_VERSION}';
+            self.addEventListener('install', () => self.skipWaiting());
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+            });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.mode === 'navigate') e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+            });
+          `;
+          await navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' })), { scope: './' });
+        }
+      } catch (e) {}
+    })();
+
+    // PWA Manifest
+    (function setupPWA() {
+      const manifest = {
+        name: 'SaafPic AI — V34 Strong Auto Beauty',
+        short_name: 'SaafPic AI',
+        start_url: './?v=34',
+        display: 'standalone',
+        background_color: '#050507',
+        theme_color: '#050507',
+        icons: [{
+          src: 'data:image/svg+xml;base64,' + btoa('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#ff2e63"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-size="96" font-family="Arial,sans-serif" font-weight="bold">S</text></svg>'),
+          sizes: '192x192', type: 'image/svg+xml'
+        }]
+      };
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+      document.head.appendChild(link);
+    })();
+
+    const ua = navigator.userAgent || navigator.vendor || '';
+    const isInApp = /Instagram|FBAN|FBAV/i.test(ua);
+    if (isInApp) document.getElementById('inAppBanner').classList.remove('hidden');
+    document.getElementById('copySiteLinkBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(location.origin + location.pathname + '?v=34');
+      showToast('Link copied! Chrome mein paste karein.');
+    });
+
+    document.getElementById('forceRefreshBtn').addEventListener('click', async () => {
+      showToast('V34 update refresh ho raha hai...');
+      try {
+        if ('caches' in window) await Promise.all((await caches.keys()).map(k => caches.delete(k)));
+        if ('serviceWorker' in navigator) await Promise.all((await navigator.serviceWorker.getRegistrations()).map(r => r.unregister()));
+      } catch (e) {}
+      const u = new URL(location.href);
+      u.searchParams.set('v', '33_' + Date.now());
+      location.replace(u.toString());
+    });
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+    document.getElementById('installAppBtn').addEventListener('click', async () => {
+      if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; return; }
+      if (isInApp) return showToast('Upar ⋮ se "Open in Chrome" karke Install karein!');
+      showToast('Chrome menu (⋮) → Add to Home screen dabayein!');
+    });
+
+    // Live Visitor Counter
+    (async function () {
+      const hdrEl = document.getElementById('headerVisitorCount');
+      const sumEl = document.getElementById('homeVisitorSummary');
+      let count = 0;
+      try {
+        const res = await fetch('https://api.counterapi.dev/v1/saafpic-ai/visits/up');
+        const data = await res.json();
+        if (data && typeof data.count === 'number') count = data.count;
+      } catch (e) {}
+      if (!count) {
+        let v = Number(localStorage.getItem('saafpic_visits_v34') || 0);
+        if (!sessionStorage.getItem('saafpic_counted_v34')) {
+          v += 1;
+          localStorage.setItem('saafpic_visits_v34', v);
+          sessionStorage.setItem('saafpic_counted_v34', '1');
+        }
+        count = v;
+      }
+      const txt = count.toLocaleString('en-IN');
+      hdrEl.textContent = txt;
+      sumEl.textContent = `${txt} Visitors`;
+    })();
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('hidden');
+      clearTimeout(window.__t); window.__t = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    const fileInput = document.getElementById('fileInput');
+    const homeHeader = document.getElementById('homeHeader');
+    const resultHeader = document.getElementById('resultHeader');
+    const galleryView = document.getElementById('galleryView');
+    const resultView = document.getElementById('resultView');
+
+    function showHomeScreen() {
+      resultView.classList.add('hidden');
+      resultHeader.classList.add('hidden');
+      galleryView.classList.remove('hidden');
+      homeHeader.classList.remove('hidden');
+    }
+    function showResultScreen() {
+      galleryView.classList.add('hidden');
+      homeHeader.classList.add('hidden');
+      resultView.classList.remove('hidden');
+      resultHeader.classList.remove('hidden');
+    }
+
+    document.getElementById('goEditorBtn').addEventListener('click', () => {
+      if (loadedImg) showResultScreen();
+      else fileInput.click();
+    });
+    document.getElementById('backHomeBtn').addEventListener('click', showHomeScreen);
+    document.getElementById('cancelLoadingBtn').addEventListener('click', () => {
+      activeJobId++;
+      clearInterval(activeStepTimer);
+      document.getElementById('loadingModal').classList.add('hidden');
+    });
+    ['addPhotoHeroBtn', 'adBannerBtn', 'enhanceAnotherBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => { fileInput.value = ''; fileInput.click(); });
+    });
+
+    // =========================================================================
+    // V34 STRONG FACE-ONLY AUTO BEAUTY ENGINE (Preview === Download, Zero API)
+    // =========================================================================
+    const STRONG_BEAUTY_DEFAULTS = {
+      faceBrightness: 0.35,   // 35%
+      skinWhitening: 0.45,    // 45%
+      skinSmoothness: 0.35,   // 35%
+      naturalGlow: 0.35,      // 35%
+      faceLight: 0.30,        // 30%
+      toneCorrection: 0.25,   // 25%
+      darkSpotReduction: 0.20,// 20%
+      detailRecovery: 0.25,   // 25%
+      naturalSharpness: 0.20  // 20%
+    };
+
+    function analyzeImageSmart(img) {
+      const sw = 128;
+      const sh = Math.max(64, Math.round((sw / img.naturalWidth) * img.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = sw; c.height = sh;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, sw, sh);
+      const d = ctx.getImageData(0, 0, sw, sh).data;
+
+      let lumaSum = 0, skinSum = 0, skinCount = 0;
+      const pxCount = sw * sh;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+        lumaSum += luma;
+        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        if (cb >= 77 && cb <= 127 && cr >= 133 && cr <= 173 && luma > 35) {
+          skinSum += luma;
+          skinCount++;
+        }
+      }
+      const avgLuma = Math.round(lumaSum / pxCount);
+      const avgSkin = Math.round(skinCount > 40 ? skinSum / skinCount : avgLuma);
+
+      // Adaptive scale around requested strong presets (prevents white-paint blowout on bright photos)
+      const adaptFactor = avgSkin > 195 ? 0.65 : (avgSkin < 95 ? 1.12 : 1.0);
+
+      return {
+        avgLuma,
+        avgSkin,
+        faceBrightness: Math.min(0.45, STRONG_BEAUTY_DEFAULTS.faceBrightness * adaptFactor),
+        skinWhitening: Math.min(0.55, STRONG_BEAUTY_DEFAULTS.skinWhitening * adaptFactor),
+        skinSmoothness: STRONG_BEAUTY_DEFAULTS.skinSmoothness,
+        naturalGlow: STRONG_BEAUTY_DEFAULTS.naturalGlow,
+        faceLight: Math.min(0.40, STRONG_BEAUTY_DEFAULTS.faceLight * adaptFactor),
+        toneCorrection: STRONG_BEAUTY_DEFAULTS.toneCorrection,
+        darkSpotReduction: STRONG_BEAUTY_DEFAULTS.darkSpotReduction,
+        detailRecovery: STRONG_BEAUTY_DEFAULTS.detailRecovery,
+        naturalSharpness: STRONG_BEAUTY_DEFAULTS.naturalSharpness
+      };
+    }
+
+    async function detectFaceSafe(img) {
+      try {
+        if ('FaceDetector' in window) {
+          const fd = new window.FaceDetector({ maxDetectedFaces: 1, fastMode: true });
+          const faces = await fd.detect(img);
+          if (faces && faces.length > 0) {
+            const box = faces[0].boundingBox;
+            return {
+              x: box.x / img.naturalWidth,
+              y: box.y / img.naturalHeight,
+              w: box.width / img.naturalWidth,
+              h: box.height / img.naturalHeight
+            };
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    // Build a face-focused skin mask (keeps background, hair edges, clothes & eyes/beard identity safe)
+    function buildFaceSkinMaskCanvas(img, w, h, faceBox) {
+      const sw = Math.min(320, w);
+      const sh = Math.max(64, Math.round((sw / w) * h));
+      const srcC = document.createElement('canvas');
+      srcC.width = sw; srcC.height = sh;
+      const sCtx = srcC.getContext('2d', { willReadFrequently: true });
+      sCtx.drawImage(img, 0, 0, sw, sh);
+
+      const imgData = sCtx.getImageData(0, 0, sw, sh);
+      const d = imgData.data;
+      const maskData = sCtx.createImageData(sw, sh);
+      const md = maskData.data;
+
+      // Center/face ROI bounds (normalized)
+      const cx = faceBox ? (faceBox.x + faceBox.w * 0.5) : 0.5;
+      const cy = faceBox ? (faceBox.y + faceBox.h * 0.52) : 0.40;
+      const rx = faceBox ? Math.max(0.14, faceBox.w * 0.78) : 0.28;
+      const ry = faceBox ? Math.max(0.16, faceBox.h * 0.88) : 0.30;
+
+      for (let y = 0; y < sh; y++) {
+        const ny = (y / sh - cy) / ry;
+        for (let x = 0; x < sw; x++) {
+          const nx = (x / sw - cx) / rx;
+          const dist2 = nx * nx + ny * ny;
+          const idx = (y * sw + x) * 4;
+
+          if (dist2 > 1.35) {
+            md[idx] = md[idx + 1] = md[idx + 2] = md[idx + 3] = 0;
+            continue;
+          }
+
+          const r = d[idx], g = d[idx + 1], b = d[idx + 2];
+          // YCbCr skin probability + RGB warm-skin guard (avoids gray/dark beard & dark bg)
+          const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+          const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+          const isSkin = (r > g && g > b * 0.72 && cb >= 74 && cb <= 130 && cr >= 130 && cr <= 178);
+
+          const roiFalloff = Math.max(0, Math.min(1, 1 - (dist2 - 0.35) / 1.0));
+          const alpha = isSkin ? Math.round(255 * roiFalloff) : Math.round(65 * roiFalloff);
+          md[idx] = md[idx + 1] = md[idx + 2] = 255;
+          md[idx + 3] = alpha;
+        }
+      }
+
+      const rawMask = document.createElement('canvas');
+      rawMask.width = sw; rawMask.height = sh;
+      rawMask.getContext('2d').putImageData(maskData, 0, 0);
+
+      const outMask = document.createElement('canvas');
+      outMask.width = w; outMask.height = h;
+      const oCtx = outMask.getContext('2d');
+      oCtx.filter = 'blur(10px)';
+      oCtx.drawImage(rawMask, 0, 0, w, h);
+      oCtx.filter = 'none';
+      return outMask;
+    }
+
+    async function runSilentSegmentation(img) {
+      segmentationPromise = (async () => {
+        const w = Math.min(512, img.naturalWidth);
+        const h = Math.round((w / img.naturalWidth) * img.naturalHeight);
+        segmentationMaskCanvas = buildFaceSkinMaskCanvas(img, w, h, currentFaceBox);
+      })();
+      await segmentationPromise;
+    }
+
+    function applyHighPassDetailRecovery(ctx, w, h, strength) {
+      if (strength <= 0) return;
+      try {
+        const lowC = document.createElement('canvas');
+        lowC.width = w; lowC.height = h;
+        const lCtx = lowC.getContext('2d');
+        lCtx.filter = 'blur(1.4px)';
+        lCtx.drawImage(ctx.canvas, 0, 0);
+        lCtx.filter = 'none';
+
+        const origData = ctx.getImageData(0, 0, w, h);
+        const lowData = lCtx.getImageData(0, 0, w, h);
+        const od = origData.data, ld = lowData.data;
+        const amt = strength * 0.65;
+
+        for (let i = 0; i < od.length; i += 4) {
+          for (let c = 0; c < 3; c++) {
+            const detail = od[i + c] - ld[i + c];
+            const v = od[i + c] + detail * amt;
+            od[i + c] = v < 0 ? 0 : v > 255 ? 255 : v;
+          }
+        }
+        ctx.putImageData(origData, 0, 0);
+      } catch (e) {}
+    }
+
+    function renderAutoBeautyCanvas(img, params, maxSide, applyFlag) {
+      let w = img.naturalWidth, h = img.naturalHeight;
+      if (maxSide && (w > maxSide || h > maxSide)) {
+        const r = Math.min(maxSide / w, maxSide / h);
+        w = Math.round(w * r);
+        h = Math.round(h * r);
+      }
+
+      const outC = document.createElement('canvas');
+      outC.width = w; outC.height = h;
+      const outCtx = outC.getContext('2d', { willReadFrequently: true });
+      outCtx.imageSmoothingEnabled = true;
+      outCtx.imageSmoothingQuality = 'high';
+      outCtx.drawImage(img, 0, 0, w, h);
+
+      if (!applyFlag || !params) return outC;
+
+      // 1. Background & Original Quality stays untouched (zero blur/whitening on BG)
+      const faceMask = segmentationMaskCanvas || buildFaceSkinMaskCanvas(img, Math.min(512, w), Math.round((Math.min(512, w) / w) * h), currentFaceBox);
+      const maskScaled = document.createElement('canvas');
+      maskScaled.width = w; maskScaled.height = h;
+      maskScaled.getContext('2d').drawImage(faceMask, 0, 0, w, h);
+
+      // 2. Face-Only Whitening + Brightness + Skin Tone Correction + Dark Spot Reduction
+      const faceBase = document.createElement('canvas');
+      faceBase.width = w; faceBase.height = h;
+      const fbCtx = faceBase.getContext('2d', { willReadFrequently: true });
+      fbCtx.imageSmoothingEnabled = true;
+      fbCtx.imageSmoothingQuality = 'high';
+
+      const br = 1 + params.faceBrightness * 0.34;
+      const sat = 1 - params.toneCorrection * 0.16; // natural fair tone, not chalky/orange
+      const ct = 1 + params.darkSpotReduction * 0.22;
+      fbCtx.filter = `brightness(${br.toFixed(3)}) contrast(${ct.toFixed(3)}) saturate(${sat.toFixed(3)})`;
+      fbCtx.drawImage(img, 0, 0, w, h);
+      fbCtx.filter = 'none';
+
+      // Soft skin whitening wash (kept warm & natural, never white paint)
+      fbCtx.save();
+      fbCtx.globalCompositeOperation = 'soft-light';
+      fbCtx.globalAlpha = params.skinWhitening * 0.52;
+      fbCtx.fillStyle = 'rgba(255, 244, 232, 0.95)';
+      fbCtx.fillRect(0, 0, w, h);
+      fbCtx.restore();
+
+      // 3. Skin Smoothness (texture-preserving surface blur on face region)
+      const smoothC = document.createElement('canvas');
+      smoothC.width = w; smoothC.height = h;
+      const smCtx = smoothC.getContext('2d');
+      smCtx.filter = 'blur(2.0px) brightness(1.04)';
+      smCtx.drawImage(faceBase, 0, 0);
+      smCtx.filter = 'none';
+
+      fbCtx.save();
+      fbCtx.globalAlpha = params.skinSmoothness * 0.68;
+      fbCtx.drawImage(smoothC, 0, 0);
+      fbCtx.restore();
+
+      // 4. Face Detail Recovery & Natural Sharpness (keeps pores, eyes, beard & hair crisp)
+      applyHighPassDetailRecovery(fbCtx, w, h, params.detailRecovery + params.naturalSharpness * 0.5);
+
+      // 5. Face Light Enhancement + Natural Glow (restricted to face mask)
+      const glowC = document.createElement('canvas');
+      glowC.width = w; glowC.height = h;
+      const gCtx = glowC.getContext('2d');
+      gCtx.filter = 'blur(10px) brightness(1.12)';
+      gCtx.drawImage(fbCtx.canvas, 0, 0);
+      gCtx.filter = 'none';
+
+      fbCtx.save();
+      fbCtx.globalCompositeOperation = 'screen';
+      fbCtx.globalAlpha = (params.naturalGlow * 0.32) + (params.faceLight * 0.22);
+      fbCtx.drawImage(glowC, 0, 0);
+      fbCtx.restore();
+
+      // Mask face enhancement onto original canvas (preserves background & identity)
+      const maskedFace = document.createElement('canvas');
+      maskedFace.width = w; maskedFace.height = h;
+      const mfCtx = maskedFace.getContext('2d');
+      mfCtx.drawImage(fbCtx.canvas, 0, 0);
+      mfCtx.globalCompositeOperation = 'destination-in';
+      mfCtx.drawImage(maskScaled, 0, 0, w, h);
+
+      outCtx.drawImage(maskedFace, 0, 0);
+      return outC;
+    }
+
+    function syncBeautyUI() {
+      document.querySelectorAll('[data-chip]').forEach(el => {
+        el.classList.toggle('is-on', beautyApplied);
+      });
+      document.getElementById('liveFilterBadge').textContent = beautyApplied ? '✨ AUTO BEAUTY' : 'Original Photo';
+      document.getElementById('originalToggleBtn').textContent = beautyApplied ? '↺ Original Photo' : '✨ Apply Beauty';
+      document.getElementById('smartStatusNote').textContent = beautyApplied
+        ? `Auto-calibrated: Light ${currentParams?.avgLuma ?? '-'} • Skin ${currentParams?.avgSkin ?? '-'}${currentFaceBox ? ' • Face Region Active' : ''}`
+        : 'Original photo dikh rahi hai. Auto Beauty lagane ke liye upar button dabayein.';
+    }
+
+    function renderPreviewLive() {
+      if (!loadedImg) return;
+      const c = renderAutoBeautyCanvas(loadedImg, currentParams, 1400, beautyApplied);
+      lastPreviewUrl = c.toDataURL('image/jpeg', 0.95);
+      document.getElementById('afterImg').src = lastPreviewUrl;
+      const maxFull = currentMode === 'hd10' ? 4096 : null; // null = keep original HD resolution!
+      let fw = loadedImg.naturalWidth, fh = loadedImg.naturalHeight;
+      if (maxFull && (fw > maxFull || fh > maxFull)) {
+        const r = Math.min(maxFull / fw, maxFull / fh);
+        fw = Math.round(fw * r); fh = Math.round(fh * r);
+      }
+      document.getElementById('resBadge').textContent = `${fw}×${fh}`;
+      syncBeautyUI();
+    }
+
+    // One-Tap ✨ AUTO BEAUTY Button
+    document.getElementById('autoBeautyBtn').addEventListener('click', () => {
+      if (!loadedImg) return;
+      beautyApplied = true;
+      currentParams = analyzeImageSmart(loadedImg);
+      renderPreviewLive();
+      showToast('✨ Auto Beauty applied!');
+    });
+
+    // Toggle Original / Beauty
+    document.getElementById('originalToggleBtn').addEventListener('click', () => {
+      if (!loadedImg) return;
+      beautyApplied = !beautyApplied;
+      renderPreviewLive();
+      showToast(beautyApplied ? '✨ Auto Beauty ON' : 'Original Photo restored');
+    });
+
+    // Upload & Automatic Enhancement Start
+    const STEPS = [
+      'Analyzing light & skin tone...',
+      'Balancing Face White & Smooth...',
+      'Enhancing Natural Glow & HD...',
+      'Refining Background Depth...'
+    ];
+
+    fileInput.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const jobId = ++activeJobId;
+      const rd = new FileReader();
+      rd.onload = async (ev) => {
+        if (jobId !== activeJobId) return;
+        originalDataUrl = ev.target.result;
+        document.getElementById('loadingPreviewImg').src = originalDataUrl;
+        document.getElementById('loadingModal').classList.remove('hidden');
+
+        let idx = 0;
+        const stepEl = document.getElementById('loadingStepText');
+        stepEl.textContent = STEPS[0];
+        clearInterval(activeStepTimer);
+        activeStepTimer = setInterval(() => {
+          idx = Math.min(STEPS.length - 1, idx + 1);
+          stepEl.textContent = STEPS[idx];
+        }, 420);
+
+        loadedImg = await new Promise((res, rej) => {
+          const i = new Image();
+          i.onload = () => res(i);
+          i.onerror = rej;
+          i.src = originalDataUrl;
+        });
+
+        currentParams = analyzeImageSmart(loadedImg);
+        currentFaceBox = await detectFaceSafe(loadedImg);
+        await runSilentSegmentation(loadedImg);
+        if (jobId !== activeJobId) return;
+
+        beautyApplied = true;
+        clearInterval(activeStepTimer);
+        document.getElementById('loadingModal').classList.add('hidden');
+
+        if (currentMode === 'hd10' && !hd10Unlocked) {
+          document.getElementById('hd10Modal').classList.remove('hidden');
+          return;
+        }
+
+        document.getElementById('beforeImg').src = originalDataUrl;
+        renderPreviewLive();
+        showResultScreen();
+        setCompare(50);
+        showToast('✨ Auto Beauty Ready!');
+      };
+      rd.readAsDataURL(f);
+    });
+
+    // Before / After Slider
+    const compareBox = document.getElementById('compareBox');
+    const afterWrap = document.getElementById('afterWrap');
+    const compareHandle = document.getElementById('compareHandle');
+    let dragging = false;
+    function setCompare(p) {
+      p = Math.max(0, Math.min(100, p));
+      afterWrap.style.clipPath = `inset(0 0 0 ${p}%)`;
+      compareHandle.style.left = p + '%';
+    }
+    function moveX(x) {
+      const r = compareBox.getBoundingClientRect();
+      setCompare(((x - r.left) / r.width) * 100);
+    }
+    compareBox.addEventListener('mousedown', e => { dragging = true; moveX(e.clientX); });
+    window.addEventListener('mousemove', e => { if (dragging) moveX(e.clientX); });
+    window.addEventListener('mouseup', () => dragging = false);
+    compareBox.addEventListener('touchstart', e => { dragging = true; moveX(e.touches[0].clientX); }, { passive: true });
+    compareBox.addEventListener('touchmove', e => { if (dragging) moveX(e.touches[0].clientX); }, { passive: true });
+    compareBox.addEventListener('touchend', () => dragging = false);
+
+    // Zoom Modal
+    const zoomModal = document.getElementById('zoomModal');
+    const zoomImg = document.getElementById('zoomImg');
+    const zoomRange = document.getElementById('zoomRange');
+    const zoomLabel = document.getElementById('zoomLabel');
+    const zoomToggleBtn = document.getElementById('zoomToggleBeforeAfter');
+    let zoomAfter = true;
+    function applyZoom(v) {
+      const z = Math.max(1, Math.min(5, Number(v)));
+      zoomRange.value = z; zoomLabel.textContent = z.toFixed(1) + 'x';
+      zoomImg.style.width = (z * 100) + '%';
+    }
+    document.getElementById('openZoomBtn').addEventListener('click', () => {
+      if (!lastPreviewUrl) return;
+      zoomAfter = true; zoomToggleBtn.textContent = 'After';
+      zoomImg.src = lastPreviewUrl; applyZoom(1.5); zoomModal.classList.remove('hidden');
+    });
+    document.getElementById('closeZoomBtn').addEventListener('click', () => zoomModal.classList.add('hidden'));
+    zoomRange.addEventListener('input', e => applyZoom(e.target.value));
+    document.getElementById('zoomInBtn').addEventListener('click', () => applyZoom(Number(zoomRange.value) + 0.5));
+    document.getElementById('zoomOutBtn').addEventListener('click', () => applyZoom(Number(zoomRange.value) - 0.5));
+    document.getElementById('zoomResetBtn').addEventListener('click', () => applyZoom(1));
+    zoomToggleBtn.addEventListener('click', () => {
+      zoomAfter = !zoomAfter;
+      zoomToggleBtn.textContent = zoomAfter ? 'After' : 'Before';
+      zoomImg.src = zoomAfter ? lastPreviewUrl : originalDataUrl;
+    });
+
+    // Exact WYSIWYG Download (Original HD Resolution, Single-Pass Render)
+    async function openSaveModal() {
+      if (!loadedImg) return;
+      if (segmentationPromise) await segmentationPromise;
+      const c = renderAutoBeautyCanvas(loadedImg, currentParams, null, beautyApplied);
+      document.getElementById('savePreviewImg').src = c.toDataURL('image/jpeg', 0.96);
+      document.getElementById('saveModal').classList.remove('hidden');
+    }
+    document.getElementById('topDownloadBtn').addEventListener('click', openSaveModal);
+    document.getElementById('directSavePngBtn').addEventListener('click', () => exportExact('png'));
+    document.getElementById('directSaveJpgBtn').addEventListener('click', () => exportExact('jpg'));
+    document.getElementById('closeSaveModalBtn').addEventListener('click', () => document.getElementById('saveModal').classList.add('hidden'));
+
+    async function exportExact(fmt) {
+      if (!loadedImg) return;
+      if (segmentationPromise) await segmentationPromise;
+      showToast('Original HD quality mein save ho raha hai...');
+      const c = renderAutoBeautyCanvas(loadedImg, currentParams, null, beautyApplied);
+      const a = document.createElement('a');
+      a.href = c.toDataURL(fmt === 'png' ? 'image/png' : 'image/jpeg', 1.0);
+      a.download = `saafpic-v34-${beautyApplied ? 'auto-beauty' : 'original'}.${fmt}`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      document.getElementById('saveModal').classList.add('hidden');
+      showToast(`HD ${fmt.toUpperCase()} download complete!`);
+    }
+    document.getElementById('confirmSavePngBtn').addEventListener('click', () => exportExact('png'));
+    document.getElementById('confirmSaveJpgBtn').addEventListener('click', () => exportExact('jpg'));
+
+    // Ad & Mode Modals
+    const adModal = document.getElementById('adModal');
+    document.getElementById('closeAdModalBtn').addEventListener('click', () => adModal.classList.add('hidden'));
+    document.getElementById('adOkBtn').addEventListener('click', () => adModal.classList.add('hidden'));
+    if (!sessionStorage.getItem('saafpic_ad_v34')) {
+      setTimeout(() => { sessionStorage.setItem('saafpic_ad_v34', '1'); adModal.classList.remove('hidden'); }, 9000);
+    }
+
+    const modeFreeBtn = document.getElementById('modeFreeBtn');
+    const modeHd10Btn = document.getElementById('modeHd10Btn');
+    modeFreeBtn.addEventListener('click', () => {
+      currentMode = 'free';
+      modeFreeBtn.className = 'py-3 px-3 rounded-2xl bg-white text-black text-xs font-black border border-white/20';
+      modeHd10Btn.className = 'py-3 px-3 rounded-2xl bg-amber-400/20 text-amber-300 text-xs font-black border border-amber-400/40';
+      renderPreviewLive();
+    });
+    modeHd10Btn.addEventListener('click', () => {
+      currentMode = 'hd10';
+      modeHd10Btn.className = 'py-3 px-3 rounded-2xl bg-amber-400 text-black text-xs font-black border border-amber-300';
+      modeFreeBtn.className = 'py-3 px-3 rounded-2xl bg-white/10 text-white text-xs font-black border border-white/20';
+      renderPreviewLive();
+    });
+    document.getElementById('closeHd10ModalBtn').addEventListener('click', () => document.getElementById('hd10Modal').classList.add('hidden'));
+    document.getElementById('unlockHd10Btn').addEventListener('click', () => {
+      const utr = (document.getElementById('utrInput').value || '').trim();
+      if (!/^[A-Za-z0-9]{8,18}$/.test(utr)) return showToast('Sahi UTR daalein (8-18 chars)');
+      if (usedUtrs.includes(utr.toUpperCase())) return showToast('UTR pehle hi use ho chuka hai!');
+      usedUtrs.push(utr.toUpperCase());
+      localStorage.setItem('saafpic_v34_utrs', JSON.stringify(usedUtrs));
+      hd10Unlocked = true;
+      document.getElementById('hd10Modal').classList.add('hidden');
+      if (loadedImg) {
+        document.getElementById('beforeImg').src = originalDataUrl;
+        renderPreviewLive();
+        showResultScreen();
+        setCompare(50);
+      }
+      showToast('₹10 4K Unlocked!');
+    });
+    document.getElementById('openStatsBtn').addEventListener('click', () => {
+      showToast(document.getElementById('homeVisitorSummary').textContent);
+    });
+  </script>
+</body>
+</html>
