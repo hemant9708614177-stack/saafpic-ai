@@ -967,318 +967,353 @@
       showToast(document.getElementById('homeVisitorSummary').textContent);
     });
   </script>
-  <!-- SaafPic AI: Top Privacy/Settings Bar, Auto Portrait Filters, Photo 1-4 Presets, ₹10 Pro & AdSense Legal Pages -->
+  <!-- SaafPic AI: Remini-Style Before/After Studio, 4 Bottom Tabs & Full Settings Page -->
 <style>
-  #sp-top-bar{max-width:980px;margin:12px auto 10px;padding:10px 14px;background:rgba(15,18,26,.92);border:1px solid rgba(255,255,255,.14);border-radius:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-family:Inter,system-ui,sans-serif;color:#f3f4f6}
-  #sp-top-bar .sp-brand{font-weight:700;font-size:14px}
-  #sp-top-bar .sp-nav-btns{display:flex;flex-wrap:wrap;gap:6px}
-  .sp-chip-btn{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:8px;font-size:12.5px;cursor:pointer}
-  .sp-chip-btn:hover{background:rgba(255,255,255,.18)}
-  .sp-pro-pill{background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;border:0;font-weight:700}
+  #sp-app-root{max-width:480px;margin:14px auto 90px;background:#09090b;color:#f4f4f5;font-family:Inter,system-ui,-apple-system,sans-serif;border-radius:18px;border:1px solid #27272a;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.6)}
+  .sp-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#09090b;border-bottom:1px solid #1f1f23}
+  .sp-hdr-title{font-size:20px;font-weight:800;letter-spacing:-.3px;color:#fff}
+  .sp-hdr-right{display:flex;align-items:center;gap:10px}
+  .sp-pro-btn{background:linear-gradient(90deg,#ef4444,#f97316);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:.4px}
+  .sp-gear-btn{background:#18181b;border:1px solid #27272a;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 
-  #sp-studio-wrap{max-width:980px;margin:24px auto;padding:18px;background:#0f1219;border:1px solid rgba(255,255,255,.12);border-radius:16px;color:#f3f4f6;font-family:Inter,system-ui,sans-serif;line-height:1.6}
-  #sp-studio-wrap h2{margin:8px 0 12px;font-size:20px;color:#fff}
-  #sp-studio-wrap h3{margin:10px 0 6px;font-size:15.5px;color:#fff}
-  .sp-grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:12px 0 18px}
-  .sp-feat-card{background:#171b24;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px}
-  .sp-feat-card small{color:#9ca3af;display:block;font-size:12.5px}
-  .sp-badge-pro{display:inline-block;background:#f59e0b;color:#111;font-weight:700;font-size:10.5px;padding:2px 6px;border-radius:6px;margin-left:6px}
+  .sp-main{padding:14px 16px}
+  .sp-subhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .sp-subhead h2{margin:0;font-size:18px;color:#fff}
+  .sp-upload-btn{background:#fff;color:#09090b;border:0;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 
-  #sp-editor-box{background:#141821;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;margin-top:12px}
-  .sp-ctrl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-  .sp-upload-lbl{background:#2563eb;color:#fff;padding:8px 14px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:600}
-  #sp-canvas-wrap{position:relative;width:100%;max-height:460px;overflow:hidden;border-radius:12px;background:#090b10;text-align:center}
-  #sp-main-canvas{max-width:100%;max-height:460px;display:inline-block;vertical-align:middle}
+  /* Before / After Viewer */
+  #sp-ba-box{position:relative;width:100%;aspect-ratio:4/5;max-height:430px;background:#18181b;border-radius:16px;overflow:hidden;border:1px solid #27272a;touch-action:none;user-select:none}
+  #sp-ba-box canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}
+  #sp-after-wrap{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 50% 0 0)}
+  #sp-ba-line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;z-index:10;pointer-events:none;box-shadow:0 0 8px rgba(0,0,0,.8)}
+  #sp-ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;color:#09090b;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;z-index:11;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.6)}
+  .sp-tag{position:absolute;top:12px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:6px;z-index:5;pointer-events:none}
+  .sp-tag-before{right:12px}
+  .sp-tag-after{left:12px}
+  #sp-ba-range{width:100%;margin-top:10px;accent-color:#ec4899}
+  #sp-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#a1a1aa;z-index:4}
+  #sp-placeholder p{margin:8px 0 14px;font-size:14px}
 
-  #sp-filter-drawer{margin-top:12px;padding:12px;background:#0c0f15;border:1px solid rgba(255,255,255,.12);border-radius:12px;display:block}
-  .sp-filter-tabs{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding-bottom:6px}
-  .sp-f-btn{min-width:118px;text-align:left;background:#191e2a;color:#e5e7eb;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:12.5px}
-  .sp-f-btn.active{border-color:#38bdf8;background:#132a3d}
-  .sp-slider-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;font-size:13px;color:#d1d5db}
-  .sp-slider-row label{display:flex;align-items:center;gap:8px}
+  .sp-actions-row{display:flex;gap:8px;margin-top:10px}
+  .sp-dl-btn{flex:1;background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;border:0;border-radius:12px;padding:11px;font-weight:700;font-size:13.5px;cursor:pointer}
+  .sp-auto-badge{background:#18181b;border:1px solid #27272a;color:#38bdf8;border-radius:12px;padding:11px 12px;font-size:12px;font-weight:600;white-space:nowrap}
 
-  #sp-bottom-dock{position:sticky;bottom:8px;z-index:50;max-width:980px;margin:14px auto 0;padding:10px 12px;background:rgba(15,18,26,.96);border:1px solid rgba(255,255,255,.16);border-radius:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-around;align-items:center}
-  #sp-faq-box{margin-top:24px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
-  #sp-faq-box details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin:8px 0}
-  #sp-faq-box summary{cursor:pointer;font-weight:600;color:#fff;font-size:14px}
+  /* Filter / Tool Strip */
+  #sp-tool-panel{margin-top:14px;background:#121215;border:1px solid #27272a;border-radius:14px;padding:12px}
+  .sp-panel-title{font-size:13px;font-weight:700;color:#e4e4e7;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+  .sp-chip-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .sp-chip-scroll::-webkit-scrollbar{display:none}
+  .sp-preset{flex:0 0 auto;min-width:106px;background:#1c1c21;border:1px solid #2e2e36;border-radius:12px;padding:9px 10px;color:#f4f4f5;text-align:left;cursor:pointer}
+  .sp-preset.active{border-color:#ec4899;background:#2a1724}
+  .sp-preset strong{display:block;font-size:12.5px}
+  .sp-preset small{display:block;font-size:10.5px;color:#a1a1aa;margin-top:2px}
+  .sp-pro-mini{background:#f59e0b;color:#111;font-size:9px;font-weight:800;padding:1px 5px;border-radius:4px;margin-left:4px}
+  .sp-sliders{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;font-size:12px;color:#d4d4d8}
+  .sp-sliders label{display:flex;flex-direction:column;gap:4px}
+  .sp-sliders input[type=range]{width:100%;accent-color:#38bdf8}
 
-  #sp-modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99999;padding:16px;overflow-y:auto}
-  #sp-modal-card{max-width:720px;margin:28px auto;background:#12151e;color:#e5e7eb;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:20px;line-height:1.65}
-  #sp-modal-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px;margin-bottom:12px}
-  #sp-modal-top h3{margin:0;color:#fff;font-size:18px}
-  #sp-modal-x{background:#dc2626;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
-  .sp-input{width:100%;box-sizing:border-box;margin:6px 0 12px;padding:9px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#090b10;color:#fff;font-size:14px}
-  .sp-btn-primary{background:#16a34a;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:600}
+  /* Bottom 4-Tab Nav (First photo jaisa) */
+  .sp-bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(9,9,11,.96);backdrop-filter:blur(10px);border-top:1px solid #27272a;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 10px;z-index:900}
+  .sp-bnav-btn{background:transparent;border:0;color:#a1a1aa;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;cursor:pointer;position:relative}
+  .sp-bnav-btn .sp-ico{width:38px;height:38px;border-radius:12px;background:#18181b;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff}
+  .sp-bnav-btn.active{color:#fff}
+  .sp-bnav-btn.active .sp-ico{background:linear-gradient(135deg,#ec4899,#8b5cf6)}
+  .sp-new-pill{position:absolute;top:-5px;right:14px;background:#fff;color:#09090b;font-size:9px;font-weight:900;padding:1px 5px;border-radius:99px}
+
+  /* Full-Screen Settings Overlay (Photo 2 & 3 jaisa) */
+  #sp-settings-overlay{display:none;position:fixed;inset:0;background:#09090b;z-index:99990;overflow-y:auto;padding-bottom:40px}
+  .sp-set-wrap{max-width:480px;margin:0 auto;padding:14px 16px;font-family:Inter,system-ui,sans-serif;color:#f4f4f5}
+  .sp-set-hdr{display:flex;align-items:center;justify-content:center;position:relative;padding:10px 0 18px}
+  .sp-set-close{position:absolute;left:0;background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer;padding:4px 8px}
+  .sp-set-hdr h2{margin:0;font-size:18px;font-weight:700}
+
+  .sp-pro-banner{background:#f4f4f5;color:#09090b;border-radius:18px;padding:18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .sp-pro-banner h3{margin:0 0 4px;font-size:17px;font-weight:800}
+  .sp-pro-banner p{margin:0 0 12px;font-size:12.5px;color:#3f3f46}
+  .sp-try-pro-btn{background:#09090b;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer}
+
+  .sp-sec-card{background:#18181b;border-radius:18px;padding:6px 0;margin-bottom:16px}
+  .sp-sec-title{font-size:16px;font-weight:700;color:#fff;padding:12px 18px 8px;margin:0}
+  .sp-row-item{width:100%;background:transparent;border:0;color:#f4f4f5;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;font-size:15px;cursor:pointer;text-align:left;text-decoration:none;box-sizing:border-box}
+  .sp-row-item:hover{background:rgba(255,255,255,.05)}
+  .sp-row-left{display:flex;align-items:center;gap:14px}
+  .sp-row-ico{width:24px;text-align:center;font-size:17px}
+  .sp-row-arrow{color:#a1a1aa;font-size:15px}
+
+  /* Legal / Info Sub-Modal */
+  #sp-submodal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99999;padding:16px;overflow-y:auto}
+  #sp-subcard{max-width:460px;margin:30px auto;background:#18181b;color:#f4f4f5;border:1px solid #2e2e36;border-radius:16px;padding:18px;line-height:1.65}
+  #sp-subcard h3{margin:0 0 10px;font-size:17px;color:#fff}
+  #sp-subcard p{font-size:13.5px;color:#d4d4d8}
+  .sp-field{width:100%;box-sizing:border-box;background:#09090b;color:#fff;border:1px solid #3f3f46;border-radius:10px;padding:10px;margin:6px 0 12px;font-size:14px}
+  .sp-sub-close{float:right;background:#dc2626;color:#fff;border:0;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer}
 </style>
 
-<!-- Upar ka Privacy Policy & Settings Bar -->
-<div id="sp-top-bar">
-  <div class="sp-brand">SaafPic AI • Privacy & Settings</div>
-  <div class="sp-nav-btns">
-    <button type="button" class="sp-chip-btn" onclick="spOpenInfo('privacy')">Privacy Policy</button>
-    <button type="button" class="sp-chip-btn" onclick="spOpenInfo('about')">About</button>
-    <button type="button" class="sp-chip-btn" onclick="spOpenInfo('contact')">Contact</button>
-    <button type="button" class="sp-chip-btn" onclick="spOpenInfo('settings')">Settings</button>
-    <button type="button" class="sp-chip-btn sp-pro-pill" onclick="spOpenInfo('pro')">₹10 Pro</button>
-  </div>
-</div>
-
-<!-- Main Studio + Features + Auto Blur + Filters -->
-<section id="sp-studio-wrap">
-  <h2>1. वेबसाइट में क्या-क्या है?</h2>
-  <div class="sp-grid-4">
-    <div class="sp-feat-card"><strong>AI Face Enhance</strong><small>चेहरा साफ और डिटेल्ड</small></div>
-    <div class="sp-feat-card"><strong>Skin Smooth</strong><small>Natural स्किन स्मूथ</small></div>
-    <div class="sp-feat-card"><strong>HD / 4K Quality <span class="sp-badge-pro">₹10 Pro</span></strong><small>फोटो की क्वालिटी बढ़ाना</small></div>
-    <div class="sp-feat-card"><strong>Old Photo Restore <span class="sp-badge-pro">₹10 Pro</span></strong><small>पुरानी फोटो ठीक करना</small></div>
+<div id="sp-app-root">
+  <!-- Header -->
+  <div class="sp-hdr">
+    <div class="sp-hdr-title">SaafPic AI</div>
+    <div class="sp-hdr-right">
+      <button type="button" class="sp-pro-btn" onclick="spOpenSub('pro')">PRO</button>
+      <button type="button" class="sp-gear-btn" aria-label="Settings" onclick="spOpenSettings()">⚙️</button>
+    </div>
   </div>
 
-  <div id="sp-editor-box">
-    <div class="sp-ctrl-row">
-      <label class="sp-upload-lbl">फोटो चुनें (Auto Enhance)<input id="sp-file-input" type="file" accept="image/*" hidden></label>
-      <button type="button" class="sp-chip-btn" onclick="spToggleDrawer()">Filters खोलें / बंद करें</button>
-      <button type="button" class="sp-chip-btn" onclick="spDownloadPhoto()">Download HD</button>
-      <span id="sp-auto-status" style="font-size:12.5px;color:#38bdf8;">ऑटो बैकग्राउंड ब्लर और स्मार्ट लाइटिंग चालू है</span>
+  <!-- Main Workspace -->
+  <div class="sp-main">
+    <div class="sp-subhead">
+      <h2 id="sp-mode-heading">Enhance ✨</h2>
+      <label class="sp-upload-btn">
+        + Photo Chunein
+        <input id="sp-pick-photo" type="file" accept="image/*" hidden>
+      </label>
     </div>
 
-    <div id="sp-canvas-wrap">
-      <canvas id="sp-main-canvas" width="720" height="420"></canvas>
+    <!-- Before / After Comparison Box -->
+    <div id="sp-ba-box">
+      <div id="sp-placeholder">
+        <div style="font-size:38px;">🖼️</div>
+        <p>Koi bhi photo chunein — us par <strong>Before / After</strong> slider, Auto Blur aur saare filters turant lag jaayenge.</p>
+        <label class="sp-upload-btn">Gallery se Photo Chunein<input id="sp-pick-photo-2" type="file" accept="image/*" hidden></label>
+      </div>
+      <canvas id="sp-before-cv" width="600" height="750"></canvas>
+      <div id="sp-after-wrap">
+        <canvas id="sp-after-cv" width="600" height="750"></canvas>
+      </div>
+      <span class="sp-tag sp-tag-after">After</span>
+      <span class="sp-tag sp-tag-before">Before</span>
+      <div id="sp-ba-line"></div>
+      <div id="sp-ba-handle">⇆</div>
+    </div>
+    <input id="sp-ba-range" type="range" min="0" max="100" value="50" aria-label="Before After Slider">
+
+    <div class="sp-actions-row">
+      <button type="button" class="sp-dl-btn" onclick="spExportHD()">Save HD Photo</button>
+      <div class="sp-auto-badge" id="sp-status-pill">Auto Light ON</div>
     </div>
 
-    <div id="sp-filter-drawer">
-      <div style="font-size:13px;color:#cbd5e1;margin-bottom:8px;"><strong>फ़िल्टर चुनें</strong> (फोटो के हिसाब से ऑटो सेटिंग अपने आप लगती है):</div>
-      <div class="sp-filter-tabs" id="sp-filter-list"></div>
-      <div class="sp-slider-row">
-        <label>फ़िल्टर तीव्रता <input id="sp-intensity" type="range" min="0" max="150" value="100"></label>
-        <label>ऑटो बैकग्राउंड ब्लर <input id="sp-blur" type="range" min="0" max="20" value="8"></label>
-        <label><input id="sp-auto-mode" type="checkbox" checked> फोटो के हिसाब से Auto Adjust</label>
+    <!-- Active Tab Filter Panel -->
+    <div id="sp-tool-panel">
+      <div class="sp-panel-title">
+        <span id="sp-panel-label">Enhance Presets</span>
+        <span id="sp-active-name" style="color:#38bdf8;font-size:12px;">HD Natural Portrait</span>
+      </div>
+      <div class="sp-chip-scroll" id="sp-preset-strip"></div>
+      <div class="sp-sliders">
+        <label>Filter Intensity <input id="sp-int-slider" type="range" min="0" max="150" value="100"></label>
+        <label>Auto Background Blur <input id="sp-blur-slider" type="range" min="0" max="20" value="7"></label>
       </div>
     </div>
   </div>
+</div>
 
-  <div id="sp-faq-box">
-    <h2>SaafPic AI गाइड और FAQ</h2>
-    <p><strong>कैसे इस्तेमाल करें:</strong> ऊपर <em>फोटो चुनें</em> पर टैप करें → नीचे से <em>HD Natural Portrait</em>, <em>Silky Complexion</em>, <em>Clear II / Bokeh</em> या <em>Light Skin / Glow / Flawless</em> चुनें → स्लाइडर से बैकग्राउंड ब्लर सेट करें और <em>Download HD</em> दबाएँ।</p>
-    <details>
-      <summary>क्या मेरी फोटो कहीं सेव होती है?</summary>
-      <p>नहीं, सारी फोटो प्रोसेसिंग आपके ब्राउज़र के Canvas में होती है।</p>
-    </details>
-    <details>
-      <summary>₹10 Pro में क्या अनलॉक होता है?</summary>
-      <p>₹10 Pro से HD / 4K Quality, Old Photo Restore, Bokeh और HD Cam 2 जैसे एडवांस प्रीसेट अनलॉक होते हैं।</p>
-    </details>
-    <details>
-      <summary>Google AdSense और Privacy Policy कहाँ है?</summary>
-      <p>ऊपर और नीचे दिए गए <em>Privacy Policy</em> बटन पर टैप करके आप Google AdSense, Cookies और डेटा सुरक्षा की पूरी जानकारी पढ़ सकते हैं।</p>
-    </details>
-  </div>
-</section>
-
-<!-- Neeche ka Sticky Dock (Filters + Pro + Legal) -->
-<nav id="sp-bottom-dock" aria-label="Bottom Filters and Settings">
-  <button type="button" class="sp-chip-btn" onclick="spToggleDrawer(true)">Filters</button>
-  <button type="button" class="sp-chip-btn sp-pro-pill" onclick="spOpenInfo('pro')">₹10 Pro</button>
-  <button type="button" class="sp-chip-btn" onclick="spOpenInfo('privacy')">Privacy</button>
-  <button type="button" class="sp-chip-btn" onclick="spOpenInfo('about')">About</button>
-  <button type="button" class="sp-chip-btn" onclick="spOpenInfo('contact')">Contact</button>
-  <button type="button" class="sp-chip-btn" onclick="spOpenInfo('settings')">Settings</button>
+<!-- Bottom 4 Tabs (Remini-style) -->
+<nav class="sp-bottom-nav" aria-label="Main tools">
+  <button type="button" class="sp-bnav-btn active" data-tab="enhance" onclick="spSwitchTab('enhance',this)">
+    <span class="sp-ico">✨</span>
+    <span>Enhance</span>
+  </button>
+  <button type="button" class="sp-bnav-btn" data-tab="aiphotos" onclick="spSwitchTab('aiphotos',this)">
+    <span class="sp-ico">◈</span>
+    <span>AI Photos</span>
+  </button>
+  <button type="button" class="sp-bnav-btn" data-tab="filters" onclick="spSwitchTab('filters',this)">
+    <span class="sp-ico">◎</span>
+    <span>AI Filters</span>
+  </button>
+  <button type="button" class="sp-bnav-btn" data-tab="retouch" onclick="spSwitchTab('retouch',this)">
+    <span class="sp-new-pill">NEW</span>
+    <span class="sp-ico">✎</span>
+    <span>Retouch</span>
+  </button>
 </nav>
 
-<!-- Modal Popup -->
-<div id="sp-modal-bg" role="dialog" aria-modal="true">
-  <div id="sp-modal-card">
-    <div id="sp-modal-top">
-      <h3 id="sp-modal-title"></h3>
-      <button type="button" id="sp-modal-x" onclick="spCloseInfo()">बंद करें</button>
+<!-- Full-Screen Settings Overlay (Photo 2 & 3 exact sections) -->
+<div id="sp-settings-overlay" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="sp-set-wrap">
+    <div class="sp-set-hdr">
+      <button type="button" class="sp-set-close" onclick="spCloseSettings()">✕</button>
+      <h2>Settings</h2>
     </div>
-    <div id="sp-modal-body"></div>
+
+    <div class="sp-pro-banner">
+      <div>
+        <h3>SaafPic AI Pro (₹10)</h3>
+        <p>No ads • 4K Quality • Old Photo Restore • Bokeh Pro</p>
+        <button type="button" class="sp-try-pro-btn" onclick="spOpenSub('pro')">Try Pro Now</button>
+      </div>
+      <div style="font-size:40px;">👑</div>
+    </div>
+
+    <div class="sp-sec-card">
+      <p class="sp-sec-title">AI Photos</p>
+      <button type="button" class="sp-row-item" onclick="spDeleteProfile()">
+        <span class="sp-row-left"><span class="sp-row-ico">◈</span>Delete AI Profile</span>
+        <span class="sp-row-arrow">↻</span>
+      </button>
+    </div>
+
+    <div class="sp-sec-card">
+      <p class="sp-sec-title">Social</p>
+      <button type="button" class="sp-row-item" onclick="spShareApp()">
+        <span class="sp-row-left"><span class="sp-row-ico">🔗</span>Share App</span>
+        <span class="sp-row-arrow">↗</span>
+      </button>
+      <a class="sp-row-item" href="https://www.instagram.com/its_hemant_109?fqnt=MWV1ZmI0NWRqaWxpcQ==" target="_blank" rel="noopener noreferrer">
+        <span class="sp-row-left"><span class="sp-row-ico">📸</span>Instagram</span>
+        <span class="sp-row-arrow">↗</span>
+      </a>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('social')">
+        <span class="sp-row-left"><span class="sp-row-ico">📘</span>Facebook</span>
+        <span class="sp-row-arrow">↗</span>
+      </button>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('social')">
+        <span class="sp-row-left"><span class="sp-row-ico">🎵</span>TikTok</span>
+        <span class="sp-row-arrow">↗</span>
+      </button>
+    </div>
+
+    <div class="sp-sec-card">
+      <p class="sp-sec-title">Help</p>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('help')">
+        <span class="sp-row-left"><span class="sp-row-ico">❓</span>Help Center</span>
+        <span class="sp-row-arrow">↗</span>
+      </button>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('contact')">
+        <span class="sp-row-left"><span class="sp-row-ico">💬</span>Contact Support</span>
+        <span class="sp-row-arrow">↗</span>
+      </button>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('suggest')">
+        <span class="sp-row-left"><span class="sp-row-ico">💡</span>Suggest A Feature</span>
+        <span class="sp-row-arrow">›</span>
+      </button>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('subscription')">
+        <span class="sp-row-left"><span class="sp-row-ico">🧾</span>Subscription Info</span>
+        <span class="sp-row-arrow">›</span>
+      </button>
+    </div>
+
+    <div class="sp-sec-card">
+      <p class="sp-sec-title">General</p>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('permissions')">
+        <span class="sp-row-left"><span class="sp-row-ico">🔒</span>Photos Permissions</span>
+        <span class="sp-row-arrow">›</span>
+      </button>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('enhancer')">
+        <span class="sp-row-left"><span class="sp-row-ico">✨</span>Enhancer Preferences</span>
+        <span class="sp-row-arrow">›</span>
+      </button>
+    </div>
+
+    <div class="sp-sec-card">
+      <p class="sp-sec-title">Legal</p>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('terms')">
+        <span class="sp-row-left"><span class="sp-row-ico">📄</span>Terms of Service</span>
+        <span class="sp-row-arrow">↗</span>
+      </button>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('privacy')">
+        <span class="sp-row-left"><span class="sp-row-ico">🛡️</span>Privacy Policy</span>
+        <span class="sp-row-arrow">›</span>
+      </button>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('privacy_settings')">
+        <span class="sp-row-left"><span class="sp-row-ico">☑️</span>Privacy Settings</span>
+        <span class="sp-row-arrow">›</span>
+      </button>
+      <button type="button" class="sp-row-item" onclick="spOpenSub('privacy_prefs')">
+        <span class="sp-row-left"><span class="sp-row-ico">⚙️</span>Privacy Preferences</span>
+        <span class="sp-row-arrow">›</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Sub-Modal for Legal / Help / Pro / Preferences -->
+<div id="sp-submodal" role="dialog" aria-modal="true">
+  <div id="sp-subcard">
+    <button type="button" class="sp-sub-close" onclick="spCloseSub()">Band karein</button>
+    <h3 id="sp-sub-title"></h3>
+    <div id="sp-sub-body"></div>
   </div>
 </div>
 
 <script>
 (function(){
-  const SUPPORT_EMAIL = 'YOUR_EMAIL@gmail.com'; // <-- अपना ईमेल लिखें
-  const UPI_ID = 'YOUR_UPI_ID@axl'; // <-- अपना UPI ID लिखें
-  const PRO_KEY = 'saafpic_pro_unlocked_v1';
-  const SET_KEY = 'saafpic_settings_v2';
+  const SUPPORT_EMAIL = 'YOUR_EMAIL@gmail.com'; // <-- Apna asli email likhein
+  const UPI_ID = 'hkppt12345@axl';
+  const PRO_KEY = 'saafpic_pro_v2';
+  const PREF_KEY = 'saafpic_prefs_v2';
 
-  const FILTERS = [
-    { id: 'hd_natural', name: '1. HD Natural Portrait', desc: 'चेहरा साफ, नेचुरल स्किन', pro: false, b: 1.08, c: 1.12, s: 1.14, blur: 6, sep: 0.04, brightBias: 1 },
-    { id: 'silky', name: '2. Silky Complexion', desc: 'हल्का फेस स्मूद व ब्राइटनेस', pro: false, b: 1.14, c: 1.03, s: 1.06, blur: 7, sep: 0.06, brightBias: 1 },
-    { id: 'clear_bokeh', name: '3. Clear II / Bokeh', desc: 'सॉफ्ट बैकग्राउंड + क्लियर डिटेल', pro: false, b: 1.09, c: 1.16, s: 1.22, blur: 11, sep: 0.02, brightBias: 1 },
-    { id: 'light_skin', name: 'Light Skin', desc: 'सॉफ्ट ब्राइट स्किन टोन', pro: false, b: 1.17, c: 1.02, s: 0.96, blur: 6, sep: 0.03, brightBias: 1 },
-    { id: 'glow', name: 'Glow', desc: 'वॉर्म गोल्डन ग्लो', pro: false, b: 1.13, c: 1.06, s: 1.18, blur: 7, sep: 0.14, brightBias: 1 },
-    { id: 'clear_trans', name: 'Clear Transparent', desc: 'क्रिस्टल क्लियर लुक', pro: false, b: 1.10, c: 1.14, s: 1.08, blur: 6, sep: 0, brightBias: 1 },
-    { id: 'flawless', name: 'Flawless', desc: 'स्मूद पोर्ट्रेट फिनिश', pro: false, b: 1.15, c: 1.04, s: 1.04, blur: 8, sep: 0.05, brightBias: 1 },
-    { id: 'bokeh_pro', name: 'Bokeh Pro', desc: 'डीप DSLR बैकग्राउंड ब्लर', pro: true, b: 1.10, c: 1.15, s: 1.20, blur: 15, sep: 0.03, brightBias: 1 },
-    { id: 'hd_cam2', name: 'HD Cam 2', desc: '4K शार्प पोर्ट्रेट', pro: true, b: 1.12, c: 1.22, s: 1.18, blur: 9, sep: 0.02, brightBias: 1 },
-    { id: 'old_restore', name: 'Old Photo Restore', desc: 'पुरानी फोटो ठीक करना', pro: true, b: 1.14, c: 1.20, s: 0.92, blur: 4, sep: 0.08, brightBias: 1 },
-    { id: 'anime_bw', name: 'Anime B&W', desc: 'हाई-कंट्रास्ट ब्लैक एंड व्हाइट', pro: false, b: 1.08, c: 1.32, s: 0, blur: 5, sep: 0, brightBias: 0 },
-    { id: 'bw1', name: 'BW 1', desc: 'क्लासिक मोनोक्रोम', pro: false, b: 1.02, c: 1.18, s: 0, blur: 6, sep: 0, brightBias: 0 }
-  ];
+  const TAB_DATA = {
+    enhance: {
+      heading: 'Enhance ✨',
+      label: 'Enhance Presets',
+      items: [
+        { id: 'hd_nat', name: 'HD Natural', desc: 'Clear & sharp face', pro: false, b:1.08, c:1.13, s:1.12, blur:6, sep:0.03 },
+        { id: 'silky', name: 'Silky Skin', desc: 'Soft glow & smooth', pro: false, b:1.15, c:1.03, s:1.05, blur:7, sep:0.05 },
+        { id: 'hd_4k', name: 'HD / 4K', desc: 'Ultra sharp detail', pro: true, b:1.12, c:1.22, s:1.18, blur:9, sep:0.02 },
+        { id: 'restore', name: 'Old Restore', desc: 'Purani photo theek', pro: true, b:1.14, c:1.20, s:0.94, blur:3, sep:0.08 }
+      ]
+    },
+    aiphotos: {
+      heading: 'AI Photos ◈',
+      label: 'AI Portrait Styles',
+      items: [
+        { id: 'clear_bokeh', name: 'Clear II / Bokeh', desc: 'DSLR blur + detail', pro: false, b:1.09, c:1.16, s:1.20, blur:11, sep:0.02 },
+        { id: 'bokeh_pro', name: 'Bokeh Pro', desc: 'Deep background blur', pro: true, b:1.10, c:1.15, s:1.22, blur:16, sep:0.03 },
+        { id: 'studio_glow', name: 'Studio Glow', desc: 'Warm studio light', pro: false, b:1.14, c:1.08, s:1.16, blur:8, sep:0.12 }
+      ]
+    },
+    filters: {
+      heading: 'AI Filters ◎',
+      label: 'CapCut-Style Filters',
+      items: [
+        { id: 'light_skin', name: 'Light Skin', desc: 'Bright skin tone', pro: false, b:1.18, c:1.02, s:0.96, blur:6, sep:0.03 },
+        { id: 'glow', name: 'Glow', desc: 'Golden soft glow', pro: false, b:1.13, c:1.06, s:1.18, blur:7, sep:0.14 },
+        { id: 'clear_t', name: 'Clear Transp.', desc: 'Crystal clear', pro: false, b:1.10, c:1.14, s:1.08, blur:6, sep:0 },
+        { id: 'flawless', name: 'Flawless', desc: 'Smooth portrait', pro: false, b:1.15, c:1.04, s:1.04, blur:8, sep:0.05 },
+        { id: 'hd_cam2', name: 'HD Cam 2', desc: 'Vivid DSLR look', pro: true, b:1.12, c:1.22, s:1.20, blur:9, sep:0.02 },
+        { id: 'anime_bw', name: 'Anime B&W', desc: 'Sharp monochrome', pro: false, b:1.08, c:1.32, s:0, blur:5, sep:0 },
+        { id: 'bw1', name: 'BW 1', desc: 'Classic B&W', pro: false, b:1.02, c:1.18, s:0, blur:6, sep:0 }
+      ]
+    },
+    retouch: {
+      heading: 'Retouch ✎',
+      label: 'Skin & Face Retouch',
+      items: [
+        { id: 'skin_smooth', name: 'Skin Smooth', desc: 'Natural smooth face', pro: false, b:1.13, c:1.02, s:1.05, blur:7, sep:0.04 },
+        { id: 'face_bright', name: 'Face Bright', desc: 'Lift dark shadows', pro: false, b:1.22, c:1.04, s:1.06, blur:6, sep:0.02 },
+        { id: 'bg_blur_max', name: 'Max Bokeh', desc: 'Extra soft bg', pro: true, b:1.08, c:1.14, s:1.15, blur:18, sep:0.02 }
+      ]
+    }
+  };
 
-  let currentFilter = FILTERS[0];
-  let uploadedImg = null;
-  let autoBrightnessOffset = 0;
+  let activeTab = 'enhance';
+  let activePreset = TAB_DATA.enhance.items[0];
+  let userImg = null;
+  let autoBias = 0;
 
-  function isProUnlocked(){ return localStorage.getItem(PRO_KEY) === 'yes'; }
-  function getSettings(){
-    try { return Object.assign({ autoBlurBoost: true, autoSave: true }, JSON.parse(localStorage.getItem(SET_KEY) || '{}')); }
-    catch(e){ return { autoBlurBoost: true, autoSave: true }; }
+  function isPro(){ return localStorage.getItem(PRO_KEY) === 'yes'; }
+  function getPrefs(){
+    try { return Object.assign({ autoLight:true, strongBlur:true, adsConsent:true }, JSON.parse(localStorage.getItem(PREF_KEY) || '{}')); }
+    catch(e){ return { autoLight:true, strongBlur:true, adsConsent:true }; }
   }
 
-  function renderFilterButtons(){
-    const list = document.getElementById('sp-filter-list');
-    if(!list) return;
-    list.innerHTML = '';
-    FILTERS.forEach(function(f){
+  function renderPresets(){
+    const strip = document.getElementById('sp-preset-strip');
+    const data = TAB_DATA[activeTab];
+    document.getElementById('sp-mode-heading').textContent = data.heading;
+    document.getElementById('sp-panel-label').textContent = data.label;
+    strip.innerHTML = '';
+    data.items.forEach(function(item){
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'sp-f-btn' + (currentFilter.id === f.id ? ' active' : '');
-      const locked = f.pro && !isProUnlocked();
-      btn.innerHTML = '<strong>' + f.name + (f.pro ? ' <span class="sp-badge-pro">' + (locked ? '₹10 Pro' : 'Unlocked') + '</span>' : '') + '</strong><div style="font-size:11px;color:#9ca3af;margin-top:2px;">' + f.desc + '</div>';
+      btn.className = 'sp-preset' + (activePreset.id === item.id ? ' active' : '');
+      const locked = item.pro && !isPro();
+      btn.innerHTML = '<strong>' + item.name + (item.pro ? '<span class="sp-pro-mini">' + (locked ? '₹10' : 'OK') + '</span>' : '') + '</strong><small>' + item.desc + '</small>';
       btn.onclick = function(){
-        if(f.pro && !isProUnlocked()){
-          spOpenInfo('pro');
-          return;
-        }
-        currentFilter = f;
-        document.getElementById('sp-blur').value = f.blur;
-        renderFilterButtons();
-        drawCanvas();
-      };
-      list.appendChild(btn);
-    });
-  }
-
-  function estimateAutoExposure(img){
-    const tmp = document.createElement('canvas');
-    tmp.width = 48; tmp.height = 48;
-    const tctx = tmp.getContext('2d');
-    tctx.drawImage(img, 0, 0, 48, 48);
-    const data = tctx.getImageData(0, 0, 48, 48).data;
-    let sum = 0;
-    for(let i = 0; i < data.length; i += 4){
-      sum += (0.299 * data[i] + 0.587 * data[i+1] + 0.114 * data[i+2]);
-    }
-    const avg = sum / (48 * 48);
-    if(avg < 95) return 0.16;
-    if(avg < 125) return 0.08;
-    if(avg > 195) return -0.08;
-    return 0.02;
-  }
-
-  function drawCanvas(){
-    const canvas = document.getElementById('sp-main-canvas');
-    if(!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if(!uploadedImg){
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '18px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('ऊपर "फोटो चुनें" दबाएँ और Auto Enhance + Bokeh देखें', canvas.width/2, canvas.height/2);
-      return;
-    }
-
-    const maxW = 900;
-    const scale = Math.min(1, maxW / uploadedImg.width);
-    canvas.width = Math.round(uploadedImg.width * scale);
-    canvas.height = Math.round(uploadedImg.height * scale);
-
-    const k = Number(document.getElementById('sp-intensity').value) / 100;
-    const blurVal = Number(document.getElementById('sp-blur').value);
-    const autoOn = document.getElementById('sp-auto-mode').checked;
-    const bAdj = autoOn ? autoBrightnessOffset * currentFilter.brightBias : 0;
-
-    const br = (1 + (currentFilter.b - 1) * k + bAdj).toFixed(2);
-    const ct = (1 + (currentFilter.c - 1) * k).toFixed(2);
-    const st = currentFilter.s === 0 ? (1 - k).toFixed(2) : (1 + (currentFilter.s - 1) * k).toFixed(2);
-    const sp = (currentFilter.sep * k).toFixed(2);
-    const filterCss = 'brightness('+br+') contrast('+ct+') saturate('+st+') sepia('+sp+')';
-
-    // 1) Blurred background layer (auto portrait bokeh)
-    ctx.save();
-    ctx.filter = filterCss + ' blur(' + blurVal + 'px)';
-    ctx.drawImage(uploadedImg, 0, 0, canvas.width, canvas.height);
-    ctx.restore();
-
-    // 2) Sharp center portrait mask
-    ctx.save();
-    const cx = canvas.width * 0.5, cy = canvas.height * 0.44;
-    const rx = canvas.width * 0.34, ry = canvas.height * 0.40;
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-    ctx.clip();
-    ctx.filter = filterCss;
-    ctx.drawImage(uploadedImg, 0, 0, canvas.width, canvas.height);
-    ctx.restore();
-
-    document.getElementById('sp-auto-status').textContent =
-      currentFilter.name + ' लागू • Auto Light: ' + (autoOn ? 'ON' : 'OFF') + ' • Blur: ' + blurVal + 'px';
-  }
-
-  document.getElementById('sp-file-input').addEventListener('change', function(e){
-    const file = e.target.files && e.target.files[0];
-    if(!file) return;
-    const reader = new FileReader();
-    reader.onload = function(ev){
-      const img = new Image();
-      img.onload = function(){
-        uploadedImg = img;
-        autoBrightnessOffset = estimateAutoExposure(img);
-        drawCanvas();
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-
-  document.getElementById('sp-intensity').addEventListener('input', drawCanvas);
-  document.getElementById('sp-blur').addEventListener('input', drawCanvas);
-  document.getElementById('sp-auto-mode').addEventListener('change', drawCanvas);
-
-  window.spToggleDrawer = function(forceOpen){
-    const d = document.getElementById('sp-filter-drawer');
-    if(!d) return;
-    d.style.display = forceOpen ? 'block' : (d.style.display === 'none' ? 'block' : 'none');
-    if(forceOpen) d.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  };
-
-  window.spDownloadPhoto = function(){
-    if(!uploadedImg){ alert('पहले एक फोटो चुनें।'); return; }
-    const a = document.createElement('a');
-    a.download = 'saafpic-ai-enhanced.png';
-    a.href = document.getElementById('sp-main-canvas').toDataURL('image/png', 1.0);
-    a.click();
-  };
-
-  window.spOpenInfo = function(key){
-    const t = document.getElementById('sp-modal-title');
-    const b = document.getElementById('sp-modal-body');
-    const s = getSettings();
-
-    if(key === 'privacy'){
-      t.textContent = 'Privacy Policy (Google AdSense & Cookies)';
-      b.innerHTML = '<p><strong>अंतिम अपडेट:</strong> दिसंबर 2026</p><p>SaafPic AI (<code>https://saafpic-ai.netlify.app/</code>) में आपकी फोटो प्रोसेसिंग आपके ब्राउज़र के भीतर ही होती है; हम आपकी निजी तस्वीरें अपने सर्वर पर सेव नहीं करते।</p><p>विज्ञापन दिखाने के लिए <strong>Google AdSense</strong> व थर्ड-पार्टी वेंडर <strong>Cookies</strong> का उपयोग कर सकते हैं। आप <a href="https://adssettings.google.com/" target="_blank" rel="noopener" style="color:#60a5fa">Google Ads Settings</a> पर पर्सनलाइज़्ड विज्ञापन बंद कर सकते हैं। <code>ads.txt</code> फ़ाइल <code>https://saafpic-ai.netlify.app/ads.txt</code> पर उपलब्ध है।</p>';
-    } else if(key === 'about'){
-      t.textContent = 'About Us — SaafPic AI';
-      b.innerHTML = '<p><strong>SaafPic AI</strong> को <strong>Hemant Kumar</strong> (ग्राम इनरवाभार, पहाड़पुर, पूर्वी चंपारण, बिहार) द्वारा बनाया गया है। इसमें AI Face Enhance, Skin Smooth, HD/4K Quality, Old Photo Restore, Auto Bokeh और CapCut-स्टाइल पोर्ट्रेट फ़िल्टर शामिल हैं।</p>';
-    } else if(key === 'contact'){
-      t.textContent = 'Contact Us';
-      b.innerHTML = '<p>संपर्क ईमेल: <a href="mailto:'+SUPPORT_EMAIL+'" style="color:#60a5fa">'+SUPPORT_EMAIL+'</a><br>पता: ग्राम इनरवाभार, पहाड़पुर, पूर्वी चंपारण, बिहार</p><form onsubmit="event.preventDefault();window.location.href=\'mailto:'+SUPPORT_EMAIL+'?subject=SaafPic%20AI%20Support&body=\'+encodeURIComponent(this.msg.value);"><textarea name="msg" class="sp-input" rows="4" required placeholder="अपना सवाल या सुझाव लिखें..."></textarea><button type="submit" class="sp-btn-primary">ईमेल से भेजें</button></form>';
-    } else if(key === 'settings'){
-      t.textContent = 'Settings';
-      b.innerHTML = '<label style="display:flex;gap:10px;align-items:center;margin:10px 0;"><input id="sp-set-blur" type="checkbox" '+(s.autoBlurBoost?'checked':'')+'> फोटो के हिसाब से ज्यादा ऑटो बैकग्राउंड ब्लर</label><label style="display:flex;gap:10px;align-items:center;margin:10px 0;"><input id="sp-set-save" type="checkbox" '+(s.autoSave?'checked':'')+'> मेरी सेटिंग्स ब्राउज़र में सेव रखें</label><button type="button" class="sp-btn-primary" onclick="localStorage.setItem(\''+SET_KEY+'\',JSON.stringify({autoBlurBoost:document.getElementById(\'sp-set-blur\').checked,autoSave:document.getElementById(\'sp-set-save\').checked}));this.nextElementSibling.textContent=\' सेव हो गया!\';">सेव करें</button><span style="color:#4ade80;margin-left:8px;"></span>';
-    } else if(key === 'pro'){
-      t.textContent = 'SaafPic AI Pro — ₹10';
-      b.innerHTML = '<p><strong>₹10 Pro Pack</strong> में अनलॉक होंगे: <strong>HD / 4K Quality</strong>, <strong>Old Photo Restore</strong>, <strong>Bokeh Pro</strong> और <strong>HD Cam 2</strong>।</p><p>UPI ID: <code>'+UPI_ID+'</code> (पेमेंट के बाद 12 अंकों का UTR नंबर नीचे डालें):</p><input id="sp-utr-in" class="sp-input" type="text" placeholder="UTR नंबर डालें (उदा. 412345678901)"><button type="button" class="sp-btn-primary" onclick="const v=document.getElementById(\'sp-utr-in\').value.trim();if(/^[A-Za-z0-9]{8,18}$/.test(v)){localStorage.setItem(\''+PRO_KEY+'\',\'yes\');location.reload();}else{alert(\'सही UTR नंबर (8 से 18 अक्षर/अंक) डालें।\');}">₹10 Pro अनलॉक करें</button>';
-    }
-    document.getElementById('sp-modal-bg').style.display = 'block';
-  };
-
-  window.spCloseInfo = function(){
-    document.g
+        if(item.pro && !isPro()){ spOpenSub('pro'); return; }
+        activePreset = item;
+        document.getElementById('sp-blur-slider').value = item.blur;
+        document.getElement
 </body>
 </html> 
