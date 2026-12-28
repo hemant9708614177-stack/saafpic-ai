@@ -969,6 +969,17 @@
   </script>
   <!-- SaafPic AI: Remini-Style Before/After Studio, 4 Bottom Tabs & Full Settings Page -->
 <style>
+    /* Purane V34 app ko chhupakar sirf naya Remini-style app dikhana */
+  body > *:not(#sp-app-root):not(.sp-bottom-nav):not(#sp-settings-overlay):not(#sp-submodal):not(script):not(style) {
+    display: none !important;
+  }
+  /* Photo chune bina Before/After line ko chhupana */
+  #sp-ba-box:has(#sp-placeholder:not([style*="none"])) #sp-ba-line,
+  #sp-ba-box:has(#sp-placeholder:not([style*="none"])) #sp-ba-handle,
+  #sp-ba-box:has(#sp-placeholder:not([style*="none"])) .sp-tag {
+    display: none !important;
+  }
+  
   #sp-app-root{max-width:480px;margin:14px auto 90px;background:#09090b;color:#f4f4f5;font-family:Inter,system-ui,-apple-system,sans-serif;border-radius:18px;border:1px solid #27272a;overflow:hidden;box-shadow:0 12px 35px rgba(0,0,0,.6)}
   .sp-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#09090b;border-bottom:1px solid #1f1f23}
   .sp-hdr-title{font-size:20px;font-weight:800;letter-spacing:-.3px;color:#fff}
